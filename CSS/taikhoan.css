@@ -1,0 +1,52 @@
+.tk-nen { background: #f4f4f4; padding: 40px 20px; font-family: "Roboto Condensed", Arial, sans-serif; color: #46607f; }
+.tk-nen * { box-sizing: border-box; }
+.tk-nen [hidden] { display: none; }
+
+.tk-luoi {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: auto repeat(3, 1fr);
+    gap: 8px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.tk-lich-su  { grid-column: span 2 / span 2; }
+.tk-loi-chao { grid-column: span 2 / span 2; grid-column-start: 3; }
+.tk-menu     { grid-column: span 2 / span 2; grid-row: span 4 / span 4; grid-column-start: 5; }
+.tk-noi-dung { grid-column: span 4 / span 4; grid-row: span 3 / span 3; grid-row-start: 2; }
+
+.tk-khung { background: #fff; border: 0; border-radius: 12px; padding: 28px; }
+
+.tk-lich-su, .tk-loi-chao {
+    display: flex; align-items: center; justify-content: center;
+    font: 700 22px "Roboto Condensed", Arial, sans-serif; color: inherit;
+}
+.tk-lich-su, .tk-loi-chao { padding: 14px 20px; }
+.tk-lich-su { cursor: pointer; }
+.tk-nhan, .tk-noi-dung h2, .tk-lich-su:hover, .tk-lich-su.chon { color: #ff6600; }
+
+.tk-menu button {
+    display: flex; align-items: center; gap: 22px; width: 100%;
+    padding: 26px 0; border: 0; border-bottom: 1px solid #ddd; background: none;
+    font: 20px "Roboto Condensed", Arial, sans-serif; color: inherit; text-align: left; cursor: pointer;
+}
+.tk-menu button:last-child { border-bottom: 0; }
+.tk-menu button:hover, .tk-menu button.chon { color: #ff6600; }
+.tk-menu button.chon { font-weight: 700; }
+.tk-menu svg { width: 28px; height: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+.tk-noi-dung h2 { margin: 0 0 20px; font-size: 26px; }
+.tk-noi-dung p { margin: 12px 0; font-size: 20px; overflow-wrap: anywhere; }
+.tk-noi-dung label { display: block; margin-bottom: 14px; font-weight: 700; }
+.tk-noi-dung input { display: block; width: 100%; max-width: 420px; margin-top: 6px; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.tk-noi-dung input:focus { outline: 2px solid #ff6600; }
+.tk-nut { background: #ff6600; color: #fff; border: 0; border-radius: 6px; padding: 11px 24px; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer; }
+
+@media (max-width: 800px) {
+    .tk-luoi { display: flex; flex-direction: column; }
+}
+.tk-noi-dung input[readonly] { background: #eee; color: #777; }
+#muc-mat-khau { margin-top: 24px; padding-top: 24px; border-top: 1px solid #ddd; }
+.tk-don { border: 1px solid #ddd; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+.tk-don ul { margin: 0; padding-left: 20px; font-size: 18px; line-height: 1.6; }
+.tk-noi-dung .tk-tong { color: #ff6600; font-weight: 700; }

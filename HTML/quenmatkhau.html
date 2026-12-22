@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Quên mật khẩu</title>
+        <link rel="stylesheet" href="../CSS/header.css">
+        <link rel="stylesheet" href="../CSS/footer.css">
+        <link rel="stylesheet" href="../CSS/dang-nhap.css">
+        <script src="../JV/include.js" crossorigin="anonymous"></script>
+        <script src="../JV/dangky-dangnhap.js" defer></script>
+    </head>
+    <body>
+        <!-- Header -->
+        <div data-include="Thành phần/header.html"></div>
+
+        <!-- Quên mật khẩu -->
+        <div class="login">
+            <form class="box" id="form-quen-mat-khau">
+                <h2>Quên mật khẩu</h2>
+                <hr>
+                <div class="field">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="field">
+                    <input type="text" name="username" placeholder="Tên đăng nhập" required>
+                </div>
+                <button class="btn" type="submit">Xác nhận</button>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div data-include="Thành phần/footer.html"></div>
+    </body>
+</html>

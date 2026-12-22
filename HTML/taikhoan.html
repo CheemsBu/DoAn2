@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tài khoản</title>
+    <link rel="stylesheet" href="../CSS/header.css">
+    <link rel="stylesheet" href="../CSS/footer.css">
+    <link rel="stylesheet" href="../CSS/taikhoan.css">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <script src="../JV/include.js" crossorigin="anonymous"></script>
+    <script src="../JV/dangky-dangnhap.js" defer></script>
+    <script src="../JV/taikhoan.js" defer></script>
+    <script src="../JV/lichsu.js" defer></script>
+</head>
+<body>
+    <!-- Header -->
+    <div data-include="Thành phần/header.html"></div>
+
+    <!-- Tài khoản -->
+    <h2 style="padding: 25px 0 5px 0;">— THÔNG TIN TÀI KHOẢN —</h2>
+    <main class="tk-nen">
+        <div class="tk-luoi">
+            <button type="button" class="tk-khung tk-lich-su" data-muc="don-hang">Lịch sử đơn hàng</button>
+
+            <div class="tk-khung tk-loi-chao">
+                <span>Xin chào, <span class="tk-nhan" id="tk-ten"></span>!</span>
+            </div>
+
+            <nav class="tk-khung tk-menu">
+                <button type="button" data-muc="thong-tin">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4.5"/><path d="M3 21v-3c0-6 4-6 6-4.5q3 2 6 0c2-1.500 6-1.500 6 4.500v3z"/></svg>
+                    Thông tin cá nhân
+                </button>
+                <button type="button" data-muc="sua">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 2h14v20l-7-7-7 7z"/></svg>
+                    Chỉnh sửa thông tin
+                </button>
+                <button type="button" data-muc="mat-khau">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 12V7h19m-4-4 4 4-4 4M22 12v5H3m4-4-4 4 4 4"/></svg>
+                    Đổi mật khẩu
+                </button>
+                <button type="button" id="tk-dang-xuat">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 7V2h13v20H9v-5M17 12H2m5-5-5 5 5 5"/></svg>
+                    Đăng xuất
+                </button>
+            </nav>
+
+            <section class="tk-khung tk-noi-dung">
+                <div id="muc-thong-tin">
+                    <h2>Thông tin tài khoản</h2>
+                    <p><b>Họ tên:</b> <span data-info="hoten"></span></p>
+                    <p><b>Email:</b> <span data-info="email"></span></p>
+                    <p><b>Số điện thoại:</b> <span data-info="phone"></span></p>
+                    <p><b>Địa chỉ:</b> <span data-info="diachi"></span></p>
+                </div>
+
+                <form id="muc-sua" hidden>
+                    <h2>Chỉnh sửa thông tin</h2>
+                    <label>Họ tên <input id="tk-hoten" readonly></label>
+                    <label>Email <input type="email" name="email" readonly></label>
+                    <label>Số điện thoại <input type="tel" name="phone" required></label>
+                    <label>Địa chỉ <input name="diachi" required></label>
+                    <button class="tk-nut">Lưu thay đổi</button>
+                </form>
+
+                <form id="muc-mat-khau" hidden>
+                    <h2>Đổi mật khẩu</h2>
+                    <label>Mật khẩu hiện tại <input type="text" name="cu" required></label>
+                    <label>Mật khẩu mới <input type="text" name="moi" required></label>
+                    <label>Nhập lại mật khẩu mới <input type="text" name="lai" required></label>
+                    <button class="tk-nut">Đổi mật khẩu</button>
+                </form>
+
+                <div id="muc-don-hang" hidden>
+                    <h2>Danh sách đơn hàng</h2>
+                    <p>Bạn chưa có đơn hàng nào.</p>
+                </div>
+
+                <p id="tk-thong-bao" role="status"></p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div data-include="Thành phần/footer.html"></div>
+</body>
+</html>

@@ -302,42 +302,6 @@ h2 {
     border: 1px solid #ff6600;
 }
 
-/* Chi tiết sản phẩm */
-.tac-vu {
-    margin: 30px 0 20px 13.3cm;
-    font-size: 23px;
-    color: gray;
-    font-weight: bold;
-    font-family: Arial, Helvetica, sans-serif;
-}
-.tac-vu a {
-    text-decoration: none;
-    margin-right: 5px;
-    color: gray;
-}
-.tac-vu a:hover {
-    color: black;
-}
-.info-sp {
-    display: flex;
-    gap: 100px;
-    align-items: flex-start;
-    max-width: 1000px;
-    margin-left: 13cm;
-    margin-bottom: 8cm;
-    font-family: Arial, Helvetica, 
-}
-.sp img {
-    width: 100%;
-    max-width: 400px;
-}
-.ttin-sp {
-    flex: 1;
-    font-size: 20px;
-}
-.ttin-nvat div {
-    padding-bottom: 22px;
-}
 /* Phần cuối */
 .cam-ket {
     margin-top: -25px;

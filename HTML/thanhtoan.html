@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh toán</title>
+    <link rel="stylesheet" href="../CSS/thanh-toan.css">
+    <script src="../JV/thanhtoan.js" defer></script>
+</head>
+<body>
+    <header>
+        <h2>Thanh toán</h2>
+        <button type="button" id="dong" aria-label="Đóng">✕</button>
+    </header>
+
+    <form id="form" class="tt-luoi">
+        <section class="tt-khung tt-nhan-hang">
+            <h3>Thông tin nhận hàng</h3>
+            <label>Họ tên <input name="ten" readonly></label>
+            <label>Số điện thoại <input name="phone" readonly></label>
+            <label>Địa chỉ <input name="diachi" readonly></label>
+        </section>
+
+        <section class="tt-khung tt-thanh-toan">
+            <h3>Thanh toán</h3>
+            <label class="chon"><input type="radio" name="pttt" value="cod" checked> Thanh toán sau khi nhận hàng</label>
+            <label class="chon"><input type="radio" name="pttt" value="qr"> Thanh toán qua QR</label>
+            <div class="ma-giam">
+                <label for="ma">Mã giảm giá</label>
+                <div>
+                    <input id="ma" placeholder="Nhập mã">
+                    <button type="button" id="ap-ma">Áp dụng</button>
+                </div>
+                <p id="tb-ma" role="status"></p>
+            </div>
+            <div id="khung-qr" hidden>
+                <img src="../Ảnh/Khác/qr.jpg" alt="Mã QR chuyển khoản">
+                <p>Số tiền cần chuyển: <b id="tien-qr"></b></p>
+            </div>
+        </section>
+
+        <section class="tt-khung tt-san-pham">
+            <h3>Sản phẩm</h3>
+            <ul id="ds"></ul>
+            <p class="tong" id="dong-giam" hidden>Giảm giá: <b id="tien-giam"></b></p>
+            <p class="tong">Tổng tiền: <b id="tong"></b></p>
+        </section>
+
+        <div class="tt-xac-nhan">
+            <button class="nut" id="nut">Xác nhận đặt hàng</button>
+        </div>
+    </form>
+
+</body>
+</html>

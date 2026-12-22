@@ -1,18 +1,62 @@
-// include.js - nạp header.html / footer.html vào các trang
-// Cách dùng: đặt <div data-include="header.html"></div> ở nơi muốn chèn
+
+// ==========================
+// TẢI HEADER VÀ FOOTER
+// ==========================
+
 async function loadIncludes() {
-    const slots = document.querySelectorAll('[data-include]');
-    await Promise.all([...slots].map(async slot => {
-        try {
-            const res = await fetch(slot.dataset.include);
-            if (!res.ok) throw new Error(res.status);
-            // thay thẳng placeholder bằng nội dung (giữ nguyên position: sticky của .task-menu)
-            slot.outerHTML = await res.text();
-        } catch (err) {
-            console.error('Không nạp được', slot.dataset.include, err);
-        }
-    }));
-    // header vừa được chèn xong -> cập nhật lại số trên giỏ hàng
-    if (typeof updateCartCount === 'function') updateCartCount();
+
+    const slots = document.querySelectorAll("[data-include]");
+
+    // Tải tất cả thành phần HTML
+    await Promise.all(
+        Array.from(slots).map(async function (slot) {
+
+            const fileCanNap = slot.dataset.include;
+
+            try {
+
+                const res = await fetch(fileCanNap);
+
+                if (!res.ok) {
+                    throw new Error(
+                        "HTTP " + res.status + ": " + fileCanNap
+                    );
+                }
+
+                const noiDung = await res.text();
+
+                // Chèn nội dung Header hoặc Footer
+                slot.outerHTML = noiDung;
+
+            } catch (err) {
+
+                console.error(
+                    "Không thể tải thành phần:",
+                    fileCanNap,
+                    err
+                );
+
+            }
+
+        })
+    );
+
+    // Thông báo đã tải xong Header và Footer
+    document.dispatchEvent(
+        new Event("includesLoaded")
+    );
+
+    // Cập nhật số lượng giỏ hàng
+    if (typeof updateCartCount === "function") {
+        updateCartCount();
+    }
 }
-document.addEventListener('DOMContentLoaded', loadIncludes);
+
+// ==========================
+// KHỞI ĐỘNG
+// ==========================
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadIncludes
+);

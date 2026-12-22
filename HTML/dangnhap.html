@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="../CSS/dang-nhap.css">
         <script src="../JV/include.js" crossorigin="anonymous"></script>
         <script src="../JV/style.js"></script>
+        <script src="../JV/dangky-dangnhap.js" defer></script>
     </head>
     <body>
         <!-- Header -->
@@ -17,27 +18,27 @@
 
         <!-- Đăng nhập -->
         <div class="login">
-            <form class="box" action="#" method="post">
+            <form class="box" id="form-dang-nhap">
                 <h2>Đăng nhập</h2>
                 <div class="field">
-                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="text" name="username" placeholder="Tên đăng nhập" required>
                 </div>
 
                 <div class="field">
                     <input type="password" name="password" placeholder="Mật khẩu" required>
-                    <span class="eye">
+                    <button type="button" class="eye" aria-label="Hiện mật khẩu">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/>
                             <circle cx="12" cy="12" r="3"/>
+                            <path class="gach" d="M3 3l18 18"/>
                         </svg>
-                    </span>
+                    </button>
                 </div>
                 <button class="btn" type="submit">Đăng nhập</button>
-                <a class="forgot" href="quen-mat-khau.html">Quên mật khẩu</a>
+                <a class="forgot" href="quenmatkhau.html">Quên mật khẩu ?</a>
                 <hr>
                 <h2>Đăng ký</h2>
                 <a class="btn" href="dangky.html">Tạo tài khoản</a>
-                <a class="btn last" href="trangchu.html">Quay về trang chủ</a>
             </form>
         </div>
 

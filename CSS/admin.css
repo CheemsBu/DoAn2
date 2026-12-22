@@ -1,0 +1,31 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 18px Arial, sans-serif; background: #f1f3f6; color: #222; }
+.parent { display: grid; grid-template-columns: max-content repeat(4, minmax(0, 1fr)); grid-template-rows: auto repeat(4, minmax(0, 1fr)); gap: 8px; height: 100vh; padding: 8px; }
+.div1 { grid-row: span 5 / span 5; }
+.div2 { grid-column: span 4 / span 4; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.div3 { grid-column: 2 / span 4; grid-row: 2 / span 4; }
+.div1, .div2, .div3 { background: #fff; border-radius: 10px; padding: 16px; overflow: auto; }
+.div2 { padding-top: 10px; padding-bottom: 10px; }
+.div1 button { display: block; width: 100%; text-align: left; padding: 8px 12px; margin-bottom: 0; border: 0; border-radius: 6px; background: none; font: inherit; cursor: pointer; }
+.div1 { padding: 10px; }
+.div1 button { font-size: 22px; padding: 10px 14px; white-space: nowrap; }
+.div1 button:hover { background: #f1f3f6; }
+.div1 button.active { background: #dc3545; color: #fff; }
+h1 { font-size: 28px; }
+.user { border: 1px solid #e3e5e8; border-radius: 30px; padding: 8px 18px; text-align: right; }
+.user span { display: block; color: #dc3545; font-weight: bold; }
+.filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+input, select { padding: 9px; border: 1px solid #ddd; border-radius: 6px; font: inherit; }
+input { flex: 1; min-width: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eee; }
+th { background: #f8f9fa; }
+td img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; }
+td button, form button { border: 0; border-radius: 5px; padding: 8px 10px; margin: 2px; cursor: pointer; background: #eef0f3; }
+button.ok { background: #198754; color: #fff; }
+button.huy { background: #dc3545; color: #fff; }
+@media (max-width: 700px) {
+    .parent { display: block; height: auto; }
+    .parent > div, .parent > nav, .parent > main { margin-bottom: 8px; }
+}

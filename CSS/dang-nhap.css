@@ -6,36 +6,43 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 50px 16px 60px;     /* ghi đè padding 9cm / 10cm của style.css */
-  background: none;            /* bỏ url(../Ảnh) bị lỗi trong style.css */
-  text-shadow: none;           /* bỏ bóng chữ kế thừa */
+  padding: 20px 16px 60px;   
+  background: none;            
+  text-shadow: none;           
   font-size: 16px;
 }
 
-/* Khi cuộn, khung đăng nhập chui xuống dưới header */
+
 .task-menu { z-index: 100; }
 .hoa-1, .hoa-2 { z-index: 101; }
 .zalo, .fb { z-index: 101; }
 
 
-/* Khung trong suốt */
 .box {
-  pointer-events: auto;
   box-sizing: border-box;
   width: 560px;
   max-width: 92vw;
-  padding: 34px 55px 50px;
-  background: url(../Ảnh/Khác/pinkblue-background.jpg) center / cover no-repeat;
+  min-height: 770px;              
+  padding: 34px 55px;             
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       
+  background: url(../Ảnh/Khác/dangnhap.webp) center / cover no-repeat;
   border: 1px solid rgba(255, 255, 255, .6);
   border-radius: 14px;
   box-shadow: 0 25px 40px rgba(0, 60, 120, .25);
-  font-family: "Roboto Condensed", Arial, sans-serif;
-  color: #fff;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  text-shadow: 3px 3px 7px black;
 }
-.box * { box-sizing: border-box; }
+.box * { 
+  box-sizing: border-box; 
+}
 
 /* Ô nhập */
-.field { position: relative; margin-bottom: 22px; }
+.field { 
+  position: relative; 
+  margin-bottom: 22px; 
+}
 
 .box input {
   width: 100%;
@@ -45,11 +52,10 @@
   border-radius: 30px;
   outline: none;
   background: rgba(255, 255, 255, .38);
-  color: #fff;
-  font: 700 19px "Roboto Condensed", Arial, sans-serif;
-  letter-spacing: 1px;
+  color: rgb(40, 40, 40);
+  font: 700 20px Verdana, Geneva, Tahoma, sans-serif;
 }
-.box input::placeholder { color: rgba(0, 0, 0, .45); font-weight: 400; }
+.box input::placeholder { color: black; font-weight: 300; }
 .box input:focus-visible { box-shadow: 0 0 0 3px rgba(255, 255, 255, .7); }
 
 .eye {
@@ -72,34 +78,44 @@
   border-radius: 30px;
   cursor: pointer;
   background: rgba(255, 255, 255, .38);
-  color: #fff;
-  font: 700 20px "Roboto Condensed", Arial, sans-serif;
+  color: #ebe9e9;
+  font: 700 20px Verdana, Geneva, Tahoma, sans-serif;
   letter-spacing: 1.5px;
   text-align: center;
   text-decoration: none;
   line-height: 59px;
-  transition: background .2s;
 }
 .btn:hover { background: rgba(255, 255, 255, .55); }
 .btn:focus-visible { outline: 3px solid #fff; }
-.btn.last { margin-bottom: 0; }
+
 
 .forgot {
   display: inline-block;
-  margin-bottom: 26px;
-  color: #fff;
-  font-size: 21px;
+  margin-bottom: 20px;
+  color: white;
+  font-size: 15px;
   text-decoration: none;
+  padding-right: 65%;
+  text-shadow: 3px 3px 7px black;
 }
 .forgot:hover { text-decoration: underline; }
 
 .box h2 {
   margin-bottom: 18px;
   text-align: center;
-  font-size: 41px;
+  font-size: 35px;
   color: #fff;
 }
 
-@media (max-width: 560px) {
-  .box { padding: 24px 22px 32px; }
+hr {
+  height: 3px;
+  background-color: rgb(239, 245, 245);
+  border: none;
+  width: 50%;
 }
+/* Nút mắt */
+.eye { border: 0; background: none; padding: 0; }
+.box .field input[name="password"] { padding-right: 70px; }
+.eye .gach { display: none; }
+.eye.hien .gach { display: block; }
+.eye:focus-visible { outline: 3px solid #fff; border-radius: 6px; }

@@ -1,4 +1,4 @@
-/* Phần đầu */
+/* ===== Dòng chữ trên cùng ===== */
 .thong-tin ul {
     display: flex;
     list-style-type: none;
@@ -10,84 +10,120 @@
     margin-bottom: 10px;
     background-image: url(../Ảnh/Khác/pinkblue-background.jpg);
     clip-path: inset(0 0 12px 0);
-}   
-.task  {
-    margin-left: 0.5cm;
+}
+
+/* ===== Hàng logo - tìm kiếm - đăng nhập - giỏ hàng ===== */
+.task {
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin-top: -18px;
-    margin-bottom: -20px;
+    gap: 28px;
+    padding: 0 14%;              /* chừa chỗ hai bên cho hai nhánh hoa */
+    margin: 0;
+}
+
+.logo {
+    flex-shrink: 0;
 }
 .logo img {
-    height: auto;
-    width: 15%;
-    border-radius: 45%;
+    display: block;
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
 }
-.ten {
+
+/* ===== Thanh tìm kiếm ===== */
+.tim-kiem {
+    flex: 1;                     /* chiếm hết phần trống giữa logo và nút */
+    min-width: 180px;
+    margin: 0;
+}
+.tim-kiem form {
     position: relative;
 }
-.ten h1 {
-    position: absolute;
-    bottom: -60px;
-    right: 10cm;
+.tim-kiem input {
+    box-sizing: border-box;
     width: 100%;
-    color: white;
-    text-shadow: 2px 2px 7px black;
-    font-family: Arial, Helvetica, sans-serif;
+    height: 48px;
+    padding: 0 58px 0 22px;
+    border: 1px solid rgb(133, 174, 209);
+    border-radius: 30px;
+    outline: none;
+    background-color: #fff;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    color: #333;
 }
-.gio-hang a {
-    position: relative;
-    margin-left: -10%;
-    font-weight: bold;
-    text-decoration: none;
-    box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
-    padding: 9px;
-    border-radius: 5px;
-    border: 1px solid gray;
-    font-size: 18px;
+.tim-kiem input::placeholder {
     color: gray;
 }
+.tim-kiem input:focus {
+    border-color: rgb(80, 130, 180);
+    box-shadow: 0 0 0 3px rgba(133, 174, 209, 0.35);
+}
+.tim-kiem button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: rgb(133, 174, 209);
+    color: #fff;
+}
+.tim-kiem button:hover {
+    background-color: rgb(100, 150, 195);
+}
+
+/* ===== Nút ĐĂNG NHẬP và GIỎ HÀNG ===== */
+.dang-nhap,
+.gio-hang {
+    flex-shrink: 0;              /* không bị ép nhỏ */
+    white-space: nowrap;         /* chữ luôn nằm trên 1 dòng */
+}
+.gio-hang {
+    position: relative;          /* để ô số lượng bám theo nút */
+}
+.dang-nhap a,
+.gio-hang a {
+    display: inline-block;
+    margin: 0;
+    padding: 9px 12px;
+    font-weight: bold;
+    font-size: 18px;
+    text-decoration: none;
+    color: gray;
+    border: 1px solid gray;
+    border-radius: 5px;
+    box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.1);
+}
+.dang-nhap a:hover,
 .gio-hang a:hover {
     color: black;
     border: 1px solid black;
 }
 .gio-hang span {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 18px;
+    height: 18px;
     display: flex;
-    font-size: 13px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
     background-color: red;
     color: white;
-    width: 15px;
-    height: 15px;
-    justify-content: center;
-    align-items: center;
-    position: absolute;
-    border-radius: 45%;
-    top: 32px;
-    transform: translate(120px);
+    font-size: 12px;
 }
-.dang-nhap {
-    flex-shrink: 0;          /* không cho flex ép nhỏ lại */
-    white-space: nowrap;     /* chữ ĐĂNG NHẬP luôn nằm trên 1 dòng */
-    margin-right: 40px;      /* cách nút GIỎ HÀNG */
-}
-.dang-nhap a {
-    display: inline-block;   /* để có đủ chiều rộng/cao như nút giỏ hàng */
-    position: relative;
-    margin-left: 0;          /* bỏ margin-left: 10% cũ */
-    font-weight: bold;
-    text-decoration: none;
-    box-shadow: 5px 5px 10px rgba(0,0,0,0.1);
-    padding: 9px;
-    border-radius: 5px;
-    border: 1px solid gray;
-    font-size: 18px;
-    color: gray;
-}
-.dang-nhap a:hover {
-    color: black;
-    border: 1px solid black;
-}
+
+/* ===== Thanh menu ===== */
 .menu {
     margin-top: 20px;
     position: sticky;
@@ -106,7 +142,7 @@
 .danh-muc {
     cursor: pointer;
     position: relative;
-    margin: 5px 0 3px ;
+    margin: 5px 0 3px;
     color: rgb(242, 242, 242);
     background-color: rgb(133, 174, 209);
     padding: 1px 20px;
@@ -114,7 +150,7 @@
 }
 .danh-muc:hover {
     background-color: rgb(242, 242, 242);
-    color:  rgb(133, 174, 209);
+    color: rgb(133, 174, 209);
     border: 1px solid rgb(133, 174, 209);
 }
 .ds-sp {
@@ -139,31 +175,36 @@
 }
 .menu a {
     text-decoration: none;
-    margin: 5px 0 3px ;
+    margin: 5px 0 3px;
     color: rgb(242, 242, 242);
     background-color: rgb(133, 174, 209);
     padding: 1px 20px;
     border-radius: 10px;
     font-weight: bold;
 }
-.menu>a:hover {
+.menu > a:hover {
     background-color: rgb(242, 242, 242);
-    color:  rgb(133, 174, 209);
+    color: rgb(133, 174, 209);
     border: 1px solid rgb(133, 174, 209);
 }
+
+/* ===== Header dính trên cùng, hoa, Zalo, Facebook ===== */
 .task-menu {
     position: sticky;
     top: 0;
-    background-color: #fff; 
+    z-index: 100;
+    background-color: #fff;
 }
 .hoa-2 {
     position: fixed;
     top: 0;
+    z-index: 101;
 }
 .hoa-1 {
     position: fixed;
     top: 0;
     right: 0;
+    z-index: 101;
 }
 .zalo {
     width: 3%;
@@ -171,6 +212,7 @@
     border-radius: 50%;
     position: fixed;
     bottom: 20px;
+    z-index: 101;
     border: 3px solid white;
     box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.3);
 }
@@ -180,7 +222,7 @@
     border-radius: 50%;
     position: fixed;
     bottom: 100px;
+    z-index: 101;
     border: 3px solid white;
     box-shadow: 4px 4px 5px rgba(0, 0, 0, 0.3);
 }
-

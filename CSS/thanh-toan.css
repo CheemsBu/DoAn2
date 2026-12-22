@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 16px; height: 100vh; display: flex; flex-direction: column; background: #f4f4f4; font-family: Arial, sans-serif; color: #333; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+h2 { margin: 0; color: #ff6600; }
+h3 { margin: 0 0 12px; font-size: 17px; color: #ff6600; }
+#dong { border: 0; background: none; font-size: 22px; cursor: pointer; }
+
+.tt-luoi {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+.tt-nhan-hang  { grid-column: span 2 / span 2; grid-row: span 4 / span 4; }
+.tt-thanh-toan { grid-column: span 2 / span 2; grid-row: span 4 / span 4; grid-column-start: 3; }
+.tt-san-pham   { grid-column: span 2 / span 2; grid-row: span 4 / span 4; grid-column-start: 5; }
+.tt-xac-nhan   { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; }
+
+.tt-khung { background: #fff; border-radius: 12px; padding: 16px; overflow: auto; }
+label { display: block; margin-bottom: 12px; font-size: 14px; }
+label input:not([type="radio"]) { display: block; width: 100%; margin-top: 4px; padding: 9px; border: 1px solid #ccc; border-radius: 6px; background: #eee; font: inherit; }
+.chon { display: flex; gap: 8px; cursor: pointer; }
+input[type="radio"] { accent-color: #ff6600; }
+#khung-qr { text-align: center; }
+#khung-qr img { width: 100%; max-width: 200px; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
+li img { width: 60px; height: 60px; object-fit: contain; flex: none; }
+li p { margin: 0 0 4px; }
+.tong { text-align: right; }
+.tong b, li b, #tien-qr { color: #ff6600; }
+.nut { padding: 12px 40px; border: 0; border-radius: 8px; background: #ff6600; color: #fff; font-size: 16px; cursor: pointer; }
+
+@media (max-width: 700px) {
+    body { height: auto; }
+    .tt-luoi { display: flex; flex-direction: column; }
+}
+.ma-giam { margin: 16px 0; border-top: 1px solid #ddd; padding-top: 12px; }
+.ma-giam div { display: flex; gap: 8px; }
+.ma-giam #ma { flex: 1; min-width: 0; margin: 0; background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 9px; }
+#ap-ma { border: 0; border-radius: 6px; padding: 0 16px; background: #ff6600; color: #fff; cursor: pointer; }
+#tb-ma { font-size: 13px; color: #267000; }
+#tb-ma.loi { color: #c62828; }

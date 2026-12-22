@@ -3,13 +3,13 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Đăng nhập</title>
+        <title>Đăng ký</title>
         <link rel="stylesheet" href="../CSS/style.css">
         <link rel="stylesheet" href="../CSS/header.css">
         <link rel="stylesheet" href="../CSS/footer.css">
         <link rel="stylesheet" href="../CSS/dang-nhap.css">
         <script src="../JV/include.js" crossorigin="anonymous"></script>
-        <script src="../JV/style.js"></script>
+        <script src="../JV/dangky-dangnhap.js" defer></script>
     </head>
     <body>
         <!-- Header -->
@@ -17,12 +17,28 @@
 
         <!-- Đăng ký -->
         <div class="login">
-            <form class="box" action="#" method="post">
-                <h2>Đăng ký</h2>
-                <a class="btn last" href="trangchu.html">Quay về trang chủ</a>
+            <form class="box" id="form-dang-ky">
+                <h2>Thông tin đăng ký</h2>
+                <hr>
+                <div class="field">
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+                <div class="field">
+                    <input type="text" name="username" placeholder="Tên đăng nhập" required>
+                </div>
+                <div class="field">
+                    <input type="text" name="phone" placeholder="Số điện thoại" required>
+                </div>
+                <div class="field">
+                    <input type="text" name="diachi" placeholder="Địa chỉ" required>
+                </div>
+                <div class="field">
+                    <input type="password" name="password" placeholder="Mật khẩu" required>
+                </div>
+                <button class="btn" type="submit">Đăng ký</button>
             </form>
         </div>
-
+        
         <!-- Footer -->
         <div data-include="Thành phần/footer.html"></div>
     </body>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang quản trị</title>
+    <link rel="stylesheet" href="../CSS/admin.css">
+    <script src="../JV/sanpham.js" defer></script>
+    <script src="../JV/admin.js" defer></script>
+</head>
+<body>
+    <div class="parent">
+        <nav class="div1" id="menu"></nav>
+        <div class="div2">
+            <div><h1 id="tieuDe"></h1></div>
+            <div class="user">Quản trị viên<span id="tenAdmin">adminshop</span></div>
+        </div>
+        <main class="div3">
+            <form id="formThem" class="filter" hidden></form>
+            <div class="filter">
+                <input id="tim" placeholder="Tìm kiếm..." aria-label="Tìm kiếm">
+                <select id="loc" aria-label="Lọc trạng thái"></select>
+            </div>
+            <table id="bang"></table>
+        </main>
+    </div>
+</body>
+</html>
